@@ -5,6 +5,7 @@ package main
 
 import (
 	"bufio"
+	"container/list"
 	"fmt"
 	"os"
 	"os/exec"
@@ -14,6 +15,9 @@ import (
 func main() {
 	// Reader for std input (keyboard)
 	reader := bufio.NewReader(os.Stdin)
+
+	// create command history for browsing
+	commandHistory := list.New()
 
 	// read loop
 	for {
@@ -38,6 +42,9 @@ func main() {
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 		}
+
+		// add command ran into the input
+		commandHistory.PushFront(input)
 	}
 }
 
