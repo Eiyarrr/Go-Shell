@@ -9,30 +9,19 @@ import (
 )
 
 func main() {
-	// get machine hostname
-	hostname, err := os.Hostname()
-
-	// print hostname error
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-	}
-
-	// get working directory
-	workingDir, err := os.Getwd()
-
-	// print working dir error
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-	}
-
-	// create prompt
-	prompt := hostname + " @ " + workingDir + " > "
-
 	// Reader for std input (keyboard)
 	reader := bufio.NewReader(os.Stdin)
 
 	// read loop
 	for {
+		// get prompt
+		prompt, err := createPrompt()
+
+		// print prompt error (if applicable)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+		}
+
 		// prompt user to give a command
 		fmt.Print(prompt)
 
@@ -94,4 +83,27 @@ func execInput(input string) error {
 
 	// execute command and return error (if applicable)
 	return cmd.Run()
+}
+
+func createPrompt() (string, error) {
+	// get machine hostname
+	hostname, err := os.Hostname()
+
+	// return hostname error (if applicable)
+	if err != nil {
+		return "", err
+	}
+
+	// get working directory
+	workingDir, err := os.Getwd()
+
+	// return working directory error (if applicable)
+	if err != nil {
+		return "", err
+	}
+
+	// create prompt
+	prompt := hostname + " @ " + workingDir + " > "
+
+	return prompt, nil
 }
