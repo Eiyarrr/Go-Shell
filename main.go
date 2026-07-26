@@ -20,7 +20,7 @@ func main() {
 
 	// read loop
 	for {
-		prompt, err := createPrompt()
+		prompt, err := createPrompt("")
 
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
@@ -53,7 +53,7 @@ func main() {
 	}
 }
 
-func createPrompt() (string, error) {
+func createPrompt(cmd string) (string, error) {
 	// get machine hostname
 	hostname, err := os.Hostname()
 
@@ -69,7 +69,7 @@ func createPrompt() (string, error) {
 	}
 
 	// create prompt
-	prompt := hostname + " @ " + workingDir + " > "
+	prompt := hostname + " @ " + workingDir + " > " + cmd
 
 	return prompt, nil
 }
