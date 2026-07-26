@@ -3,6 +3,7 @@ package shell;
 import "bufio"
 import "os"
 import "fmt"
+import "strings"
 
 func main() {
 	// Reader for std input (keyboard)
@@ -18,4 +19,9 @@ func main() {
 			fmt.Println(os.Stderr, err);
 		}
 	}
+}
+
+func execInput(input string) error {
+	// remove terminating EOL char '\n'
+	input = strings.TrimSuffix(input, "\n");
 }
