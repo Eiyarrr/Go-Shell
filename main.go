@@ -1,5 +1,6 @@
 // TODO:
 // up/down input history browsing
+// will require manual line editing via a buffer of runes
 
 package main
 
