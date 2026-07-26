@@ -12,12 +12,12 @@ import (
 	"strings"
 )
 
+// create command history for browsing
+var commandHistory = list.New()
+
 func main() {
 	// Reader for std input (keyboard)
 	reader := bufio.NewReader(os.Stdin)
-
-	// create command history for browsing
-	commandHistory := list.New()
 
 	// read loop
 	for {
