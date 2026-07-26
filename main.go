@@ -2,6 +2,7 @@ package shell;
 
 import "bufio"
 import "os"
+import "os/exec"
 import "fmt"
 import "strings"
 
@@ -24,4 +25,14 @@ func main() {
 func execInput(input string) error {
 	// remove terminating EOL char '\n'
 	input = strings.TrimSuffix(input, "\n");
+
+	// prepare command
+	cmd := exec.Command(input);
+
+	// set outputs for command
+	cmd.Stderr = os.Stderr;
+	cmd.Stdout = os.Stdout;
+
+	// execute command and return error (if applicable)
+	return cmd.Run();
 }
