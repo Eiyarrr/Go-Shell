@@ -1,3 +1,6 @@
+// TODO:
+// up/down input history browsing
+
 package main
 
 import (
@@ -14,21 +17,17 @@ func main() {
 
 	// read loop
 	for {
-		// get prompt
 		prompt, err := createPrompt()
 
-		// print prompt error (if applicable)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 		}
 
-		// prompt user to give a command
 		fmt.Print(prompt)
 
 		// read string until EOL char '\n'
 		input, err := reader.ReadString('\n')
 
-		// print reader error (if applicable)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 		}
@@ -36,7 +35,6 @@ func main() {
 		// try to execute the input as a command
 		err = execInput(input)
 
-		// handle command error (if applicable)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 		}
@@ -58,7 +56,6 @@ func execInput(input string) error {
 			// get home dir of user
 			userHomeDir, err := os.UserHomeDir()
 
-			// return home dir error for handling (if applicable)
 			if err != nil {
 				return err
 			}
@@ -89,7 +86,6 @@ func createPrompt() (string, error) {
 	// get machine hostname
 	hostname, err := os.Hostname()
 
-	// return hostname error (if applicable)
 	if err != nil {
 		return "", err
 	}
@@ -97,7 +93,6 @@ func createPrompt() (string, error) {
 	// get working directory
 	workingDir, err := os.Getwd()
 
-	// return working directory error (if applicable)
 	if err != nil {
 		return "", err
 	}
