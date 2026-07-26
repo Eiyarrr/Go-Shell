@@ -1,4 +1,4 @@
-package main;
+package main
 
 import "bufio"
 import "os"
@@ -9,60 +9,60 @@ import "errors"
 
 func main() {
 	// Reader for std input (keyboard)
-	reader := bufio.NewReader(os.Stdin);
+	reader := bufio.NewReader(os.Stdin)
 
 	// read loop
 	for {
 		// prompt user to give a command
-		fmt.Print("> ");
+		fmt.Print("> ")
 
 		// read string until EOL char '\n'
-		input, err := reader.ReadString('\n');
+		input, err := reader.ReadString('\n')
 
 		// print reader error (if applicable)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, err);
+			fmt.Fprintln(os.Stderr, err)
 		}
 
 		// try to execute the input as a command
-		err = execInput(input);
+		err = execInput(input)
 
 		// handle command error (if applicable)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, err);
+			fmt.Fprintln(os.Stderr, err)
 		}
 	}
 }
 
 func execInput(input string) error {
 	// remove terminating EOL char '\n'
-	input = strings.TrimSuffix(input, "\n");
+	input = strings.TrimSuffix(input, "\n")
 
 	// split args away from command
-	args := strings.Split(input, " ");
+	args := strings.Split(input, " ")
 
 	// check for built in commands
-	switch (args[0]) {
+	switch args[0] {
 	case "cd":
 		// no cd with empty path
 		if len(args) < 2 {
-			return errors.New("path required");
+			return errors.New("path required")
 		}
 
 		// change directory
 		os.Chdir(args[1])
 
 	case "exit":
-		os.Exit(0);
+		os.Exit(0)
 	}
 
 	// prepare command with all args after command
-	cmd := exec.Command(args[0], args[1:]...);
+	cmd := exec.Command(args[0], args[1:]...)
 
 	// set outputs for command
-	cmd.Stderr = os.Stderr;
-	cmd.Stdout = os.Stdout;
+	cmd.Stderr = os.Stderr
+	cmd.Stdout = os.Stdout
 
 	// execute command and return error (if applicable)
-	return cmd.Run();
+	return cmd.Run()
 }
