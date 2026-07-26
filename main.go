@@ -19,6 +19,14 @@ func main() {
 		if err != nil {
 			fmt.Println(os.Stderr, err);
 		}
+
+		// try to execute the input as a command
+		err = execInput(input);
+
+		// handle command error (if applicable)
+		if err != nil {
+			fmt.Println(os.Stderr, err);
+		}
 	}
 }
 
