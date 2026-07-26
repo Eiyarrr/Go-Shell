@@ -37,8 +37,11 @@ func execInput(input string) error {
 	// remove terminating EOL char '\n'
 	input = strings.TrimSuffix(input, "\n");
 
-	// prepare command
-	cmd := exec.Command(input);
+	// split args away from command
+	args := strings.Split(input, " ");
+
+	// prepare command with all args after command
+	cmd := exec.Command(args[0], args[1:]...);
 
 	// set outputs for command
 	cmd.Stderr = os.Stderr;
