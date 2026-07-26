@@ -76,7 +76,16 @@ func execInput(input string) error {
 
 	case "exit":
 		os.Exit(0)
+
+	// up arrow
+	case "\x1b[A":
+		fmt.Println("UP!")
+	
+	// down arrow
+	case "\x1b[B":
+		fmt.Println("DOWN!")
 	}
+
 
 	// prepare command with all args after command
 	cmd := exec.Command(args[0], args[1:]...)
