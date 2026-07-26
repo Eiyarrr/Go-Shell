@@ -9,13 +9,32 @@ import (
 )
 
 func main() {
+	// get machine hostname
+	hostname, err := os.Hostname()
+
+	// print hostname error
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+	}
+
+	// get working directory
+	workingDir, err := os.Getwd()
+
+	// print working dir error
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+	}
+
+	// create prompt
+	prompt := hostname + " @ " + workingDir + " > "
+
 	// Reader for std input (keyboard)
 	reader := bufio.NewReader(os.Stdin)
 
 	// read loop
 	for {
 		// prompt user to give a command
-		fmt.Print("> ")
+		fmt.Print(prompt)
 
 		// read string until EOL char '\n'
 		input, err := reader.ReadString('\n')
