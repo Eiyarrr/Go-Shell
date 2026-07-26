@@ -40,6 +40,11 @@ func execInput(input string) error {
 	// split args away from command
 	args := strings.Split(input, " ");
 
+	switch (args[0]) {
+	case "exit":
+		os.Exit(0);
+	}
+
 	// prepare command with all args after command
 	cmd := exec.Command(args[0], args[1:]...);
 
