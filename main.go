@@ -32,12 +32,18 @@ func main() {
 		// read string until EOL char '\n'
 		input, err := reader.ReadString('\n')
 
+		// remove terminating EOL char '\n'
+		input = strings.TrimSuffix(input, "\n")
+
+		// split args away from command
+		args := strings.Split(input, " ")
+
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 		}
 
 		// try to execute the input as a command
-		err = execInput(input)
+		err = execInput(args)
 
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
@@ -48,13 +54,7 @@ func main() {
 	}
 }
 
-func execInput(input string) error {
-	// remove terminating EOL char '\n'
-	input = strings.TrimSuffix(input, "\n")
-
-	// split args away from command
-	args := strings.Split(input, " ")
-
+func execInput(args []string) error {
 	// check for built in commands
 	switch args[0] {
 	case "cd":
@@ -80,12 +80,11 @@ func execInput(input string) error {
 	// up arrow
 	case "\x1b[A":
 		fmt.Println("UP!")
-	
+
 	// down arrow
 	case "\x1b[B":
 		fmt.Println("DOWN!")
 	}
-
 
 	// prepare command with all args after command
 	cmd := exec.Command(args[0], args[1:]...)
