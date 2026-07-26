@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -48,11 +47,20 @@ func execInput(input string) error {
 	case "cd":
 		// no cd with empty path
 		if len(args) < 2 {
-			return errors.New("path required")
-		}
+			// get home dir of user
+			userHomeDir, err := os.UserHomeDir()
 
-		// change directory
-		os.Chdir(args[1])
+			// return home dir error for handling (if applicable)
+			if err != nil {
+				return err
+			}
+
+			// change directory
+			os.Chdir(userHomeDir)
+		} else {
+			// change directory
+			os.Chdir(args[1])
+		}
 
 	case "exit":
 		os.Exit(0)
