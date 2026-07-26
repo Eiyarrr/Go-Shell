@@ -5,6 +5,7 @@ import "os"
 import "os/exec"
 import "fmt"
 import "strings"
+import "errors"
 
 func main() {
 	// Reader for std input (keyboard)
@@ -40,7 +41,17 @@ func execInput(input string) error {
 	// split args away from command
 	args := strings.Split(input, " ");
 
+	// check for built in commands
 	switch (args[0]) {
+	case "cd":
+		// no cd with empty path
+		if len(args) < 2 {
+			return errors.New("path required");
+		}
+
+		// change directory
+		os.Chdir(args[1])
+
 	case "exit":
 		os.Exit(0);
 	}
