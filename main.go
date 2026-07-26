@@ -17,7 +17,7 @@ func main() {
 
 		// print reader error (if applicable)
 		if err != nil {
-			fmt.Println(os.Stderr, err);
+			fmt.Fprintln(os.Stderr, err);
 		}
 
 		// try to execute the input as a command
@@ -25,7 +25,7 @@ func main() {
 
 		// handle command error (if applicable)
 		if err != nil {
-			fmt.Println(os.Stderr, err);
+			fmt.Fprintln(os.Stderr, err);
 		}
 	}
 }
