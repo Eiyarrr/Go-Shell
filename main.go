@@ -12,6 +12,9 @@ func main() {
 
 	// read loop
 	for {
+		// prompt user to give a command
+		fmt.Print("> ");
+
 		// read string until EOL char '\n'
 		input, err := reader.ReadString('\n');
 
