@@ -1,11 +1,13 @@
 package main
 
-import "bufio"
-import "os"
-import "os/exec"
-import "fmt"
-import "strings"
-import "errors"
+import (
+	"bufio"
+	"errors"
+	"fmt"
+	"os"
+	"os/exec"
+	"strings"
+)
 
 func main() {
 	// Reader for std input (keyboard)
